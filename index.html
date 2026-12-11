@@ -27,8 +27,8 @@ layout: null
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="La última edición y el archivo de Santa's Newsletter.">
-  <title>Santa's Newsletter | Archivo</title>
+  <meta name="description" content="The latest edition and archive of Santa's Newsletter.">
+  <title>Santa's Newsletter | Archive</title>
   <style>
     :root { color-scheme: light; font-family: system-ui, -apple-system, sans-serif; color: #172f39; background: #f5f5ee; }
     * { box-sizing: border-box; }
@@ -76,9 +76,9 @@ layout: null
       <span>Santa's Newsletter</span>
     </div>
     <div class="intro">
-      <span class="eyebrow">Noticias desde el Polo Norte</span>
-      <h1>Tecnología que vale la pena compartir.</h1>
-      <p>Una selección de noticias para desarrolladores y profesionales de tecnología. Descubre la edición más reciente y explora las anteriores.</p>
+      <span class="eyebrow">News from the North Pole</span>
+      <h1>Technology worth sharing.</h1>
+      <p>A selection of news for developers and technology professionals. Discover the latest edition and explore previous ones.</p>
     </div>
   </header>
   <main>
@@ -87,37 +87,37 @@ layout: null
       <section class="card featured" aria-labelledby="latest-title">
         <div class="featured-head">
           <div>
-            <span class="label">Recién publicada</span>
-            <h2 id="latest-title">Última edición</h2>
+            <span class="label">Just published</span>
+            <h2 id="latest-title">Latest edition</h2>
             <p class="edition-name">{{ latest[2] | escape }}</p>
           </div>
-          <a class="button" href="{{ latest[1] | relative_url | escape }}">Abrir edición completa &rarr;</a>
+          <a class="button" href="{{ latest[1] | relative_url | escape }}">Read the full edition &rarr;</a>
         </div>
         <iframe src="{{ latest[1] | relative_url | escape }}" title="Vista previa de {{ latest[2] | escape }}" sandbox="allow-popups allow-popups-to-escape-sandbox" loading="lazy"></iframe>
       </section>
       <section class="archive" aria-labelledby="archive-title">
-        <span class="label">Para seguir explorando</span>
-        <h2 id="archive-title">Ediciones anteriores</h2>
+        <span class="label">Keep exploring</span>
+        <h2 id="archive-title">Previous editions</h2>
         {%- if editions.size > 1 -%}
-          <p class="archive-intro">Vuelve a leer las noticias de semanas anteriores.</p>
+          <p class="archive-intro">Catch up on the news from previous weeks.</p>
           <ul class="edition-list">
             {%- for record in editions offset: 1 -%}
               {%- assign edition = record | split: "~" -%}
-              <li><a class="card" href="{{ edition[1] | relative_url | escape }}"><span>Newsletter</span><strong>{{ edition[2] | escape }}</strong><span>Leer edición &rarr;</span></a></li>
+              <li><a class="card" href="{{ edition[1] | relative_url | escape }}"><span>Newsletter</span><strong>{{ edition[2] | escape }}</strong><span>Read edition &rarr;</span></a></li>
             {%- endfor -%}
           </ul>
         {%- else -%}
-          <p class="archive-intro">Las próximas ediciones aparecerán aquí.</p>
+          <p class="archive-intro">Future editions will appear here.</p>
         {%- endif -%}
       </section>
     {%- else -%}
       <section class="card empty" aria-labelledby="empty-title">
-        <span class="label">Muy pronto</span>
-        <h2 id="empty-title">La primera edición está en camino.</h2>
-        <p>Cuando se publique, podrás leerla aquí junto con las siguientes ediciones.</p>
+        <span class="label">Coming soon</span>
+        <h2 id="empty-title">The first edition is on its way.</h2>
+        <p>Once it's published, you can read it here along with future editions.</p>
       </section>
     {%- endif -%}
   </main>
-  <footer>Santa's Newsletter &middot; Hecho para quienes construyen el futuro.</footer>
+  <footer>Santa's Newsletter &middot; Made for those building the future.</footer>
 </body>
 </html>
